@@ -6,15 +6,19 @@
 ### Specification
 * Lo-Fi
   * Base Setup
-    * CMake build settings
+    * Architecture decision
+    * Wise copy of the original
   * Serialization
+    * Serialization & deserialization workflow
+    * Memory & File management 
+    * Encryption
   * GUI
+    * DearImgui
   * Graphics
   * Physics 
   * Editor Features
 * Hi-Fi
   * Base Setup
-    * CMake build settings
   * Serialization
   * GUI
   * Graphics
