@@ -15,7 +15,7 @@ In order to solve the problems mentioned above, the below restrictions are impos
 
 Also, the following setups are required.
 * A currently open Scene should manage a list of Group pointers. Each Group should manage a list of Entity pointers.
-* Auto-generated functions for instantiation, serialization, deserialization, and inspector panel are needed. This can be done by adding some lines in SCons script. The C++ header parser library is needed to make use of all the Entity's members. This somehow reduces the need for reflection.
+* Auto-generated functions for instantiation, serialization, deserialization, and inspector panel are needed. This can be done by inserting the code generator into the CMake script. The C++ header parser library is needed to make use of all the Entity's members. This somehow mimics reflection.
 
 Then, the serialization works as follows.
 1. When the user presses the save button, the entire scene should be transferred to a JSON file.
