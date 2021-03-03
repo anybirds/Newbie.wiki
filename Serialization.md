@@ -1,12 +1,18 @@
 ## Problems
+Implementing the inspector panel using serialization and deserialization is a challenging thing to do with C++. Below describes the very difficulty of it.
 ### Reflection
+The term [Reflection](https://en.wikipedia.org/wiki/Reflective_programming) in programming camps, refers to the capability of inspecting and modifying its own behavior. This becomes really handy when reading and writing objects. The problem is that there's no ordinary way to do this in C++. While it's possible to let users write serialize and deserialize functions on their own, it would be better to automate the process and the only solution for that is reflection. As described below, the Unreal header tool or equivalent is necessary to do this.
 ### Dangling pointer
+Dangling pointers become really dangerous when it has to be dereferenced. This happens when the user deletes a game object in the scene and tries to turn on the inspector panel of the object that has a pointer to it. The editor should know that this is a dangling pointer in order to avoid the runtime error. But this is not possible unless all the objects track their own use, which is similar to how the garbage collector works. Since C++ doesn't have a garbage collector and it's just too heavy to implement, some clever tricks can be used to avoid this as described below.
 
 ## Approaches
-There are many approaches that are worth mentioning. Some approaches require enhancing the language capability, which is far beyond the project's focus.
+There are many approaches that are worth mentioning. Some approaches even require enhancing the language capability.
 ### Unity
+* [Unity's solution to the dangling pointer problem](https://jacx.net/2015/11/20/dont-use-equals-null-on-unity-objects.html) is awesome. But it's C#.
 ### Unreal
+* In my opinion, [Unreal header tool](https://www.unrealengine.com/en-US/blog/unreal-property-system-reflection) is the best solution. I know it's ugly because it's C++. 
 ### Dump-Newbie
+* [These blog posts](https://blog.naver.com/river0105/221781969892) tell you a very long story of how to get the ugliest solution.
 ### Newbie
 In order to solve the problems mentioned above, the below restrictions are imposed for this approach.
 * A Scene consists of multiple Groups. A Group consists of multiple Entities. 
