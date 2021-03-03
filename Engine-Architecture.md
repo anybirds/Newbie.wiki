@@ -8,9 +8,10 @@ Though there are many languages other than C++ or C# that are capable of making 
 
 ### C++ Only
 * The only reason why C++ is used is because of its astounding execution speed. C++ lacks almost everything compared to what other languages do with their VM. In order to use C++, enhancements should be provided for the requirements mentioned above.
-* Currently, build systems and package managers for C++ are a total mess. CMake, which is considered the best option, doesn't even provide clean documentations to get the job done. Fortunately, there is a kindly-documented automation tool called SCons that allows users to write Python scripts instead of macro-like instructions to control the build for multiple platforms.
-* There are some options for GUI editor implementations. In order to do this using IMGUI, DearIMGUI is considered the best option, though it would be better to create our own unique-style IMGUI library. On the other side, the Qt framework is widely used for cross-platform C++ GUI applications.
-
+* Currently, build systems and package managers for C++ are a total mess. CMake with vcpkg is being considered the best option but the correct use of it is a tough challenge. SCons, Bazel, and others are mostly not supported by 3rd party libraries, thereby making it almost impossible to use.
+* There are some options for GUI editor implementations. In order to do this using imgui, Dear imgui is considered the best option, though it would be better to create our own unique-style imgui library. On the other side, the Qt framework is widely used for cross-platform C++ GUI applications.
+* C++, CMake, vcpkg, and Dear imgui is the current choice for Newbie.
+ 
 ### C++/C# Mix
 * C++CLI provides interoperability between C++ and C#. While it has the benefit of running both managed and unmanaged codes in the same process, it's really hard to actually write both sides and establish a clear line between them.  
 * Trial of this approach is described in [Dump-Newbie](https://github.com/anybirds/Dump-1-Newbie/tree/CLI).
