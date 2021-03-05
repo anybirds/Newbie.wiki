@@ -25,3 +25,11 @@ Though there are many languages other than C++ or C# that are capable of making 
 ### Separate Engine from User
 ### Separate Editor from Game 
 
+## Class Hierarchy 
+### Entity
+### Resource
+### Component
+### GameObject
+### Group
+### Scene
+### Project
