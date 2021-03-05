@@ -17,7 +17,7 @@ There are many approaches that are worth mentioning. Some approaches even requir
 In order to solve the problems mentioned above, the below restrictions are imposed for this approach.
 * A Project consists of multiple Scenes and has weak references to Resources. A Scene consists of multiple Groups. A Group consists of multiple GameObjects. A GameObject consists of multiple Components. A Component has strong references to Resources and references to other components that are in the same Group. All Group, GameObject, Component, and Resource are derived from Entity. Note that the Group manages Entities that are not Resources. 
 * A Group is a unit of destruction. Users can't delete Entities directly. When users try to delete a Group, users should guarantee that for any two Entities in different Groups, there should be no references to each other. This completely solves the dangling pointer problem.
-* An Entity is a unit of serialization. All members that are of primitive type, STL container type, glm primitive type, shared pointer type, and a raw pointer to any Entity-derived type are being serialized. 
+* An Entity is a unit of serialization. All members that are of primitive type, STL container type, glm primitive type, and raw or shared pointer to any Entity-derived type are being serialized. 
 
 Also, the following setups are required.
 * Auto-generated functions for instantiation, serialization, deserialization, and inspector panel are needed. This can be done by inserting the code generator into the CMake script. The C++ header parser library is needed to make use of all the Entity's members. This somehow mimics reflection.
