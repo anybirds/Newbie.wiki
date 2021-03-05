@@ -15,19 +15,28 @@ There are many approaches that are worth mentioning. Some approaches even requir
 * [These blog posts](https://blog.naver.com/river0105/221781969892) tell you a very long story of how to get the ugliest solution.
 ### Newbie
 In order to solve the problems mentioned above, the below restrictions are imposed for this approach.
-* A Scene consists of multiple Groups. A Group consists of multiple Entities. 
+* A Project consists of multiple Scenes and has weak references to Resources. A Scene consists of multiple Groups. A Group consists of multiple GameObjects. A GameObject consists of multiple Components. A Component has strong references to Resources and references to other components that are in the same Group. All Group, GameObject, Component, and Resource are derived from Entity. Note that the Group manages Entities that are not Resources. 
 * A Group is a unit of destruction. Users can't delete Entities directly. When users try to delete a Group, users should guarantee that for any two Entities in different Groups, there should be no references to each other. This completely solves the dangling pointer problem.
-* An Entity is a unit of serialization. All members that are of integral type, STL container type, and a pointer to any Entity-derived type are being serialized. 
+* An Entity is a unit of serialization. All members that are of primitive type, STL container type, glm primitive type, shared pointer type, and a raw pointer to any Entity-derived type are being serialized. 
 
 Also, the following setups are required.
-* A currently open Scene should manage a list of Group pointers. Each Group should manage a list of Entity pointers.
 * Auto-generated functions for instantiation, serialization, deserialization, and inspector panel are needed. This can be done by inserting the code generator into the CMake script. The C++ header parser library is needed to make use of all the Entity's members. This somehow mimics reflection.
+* Resource blueprints are described in the Project JSON file. The Project should parse and manage the file contents in order to create Resource objects whenever needed. Additionally, Resources should be managed in the form of shared pointers. This is the design decision in order to make sure that the Resource object remains unique, and gets destroyed whenever it's not being referenced by any other objects.
+* A Resource should have its own unique serial number which starts with 0 and only ever increases as Resources get added and removed. The serial number is used as an identifier to the Resource instead of the memory address, which is what other Entity-derived objects use. This is because the Resource belongs to the Project, not the Scene. 
 
-Then, the serialization works as follows.
-1. When the user presses the save button, the entire scene should be transferred to a JSON file.
-1. For all entities, call the serialize function mentioned above. The serialize function should create a new JSON object that describes the Entity. The JSON object should be paired with the Entity's address and placed with other Entities within the same Group.
-1. It's okay to store pointer-type members as is because the address is used as a key to finding the corresponding entity during the deserialization.   
+Then, the serialization works as follows. 
+1. When the user presses the save button, the currently open Project and Scene should be serialized.
+1. Serialize all Scenes, Resource blueprints, and Project settings to the Project JSON file.
+1. For all Scenes, serialize all Groups, GameObjects, and Components to the Scene JSON file.
+1. While serializing the Resource, the JSON object should be paired with the serial number. While serializing other Entity-derived objects, the JSON object should be paired with the memory address.
+1. While serializing the pointer to the Resource, store its serial number. While serializing the pointer to other Entity-derived objects, store its memory address. 
+1. Serializing primitives, STL containers, and glm primitives should work as expected.
 
 Deserialization works accordingly.
-1. Call the instantiate function mentioned above to merely create empty objects.
-1. Fill in the values by copying them from the JSON file. For pointers, use the map to find its correspondence.
+1. When the user opens up the Project, the Project JSON file should be deserialized.
+1. Instantiate and deserialize all Scenes, Resource blueprints.
+1. While deserializing the Resource blueprint, the mapping from its serial number to the JSON object should be stored.
+1. When the user opens up the Scene, the Scene JSON file should be deserialized.
+1. Instantiate and deserialize all Groups, GameObjects, Components, and Resources.
+1. While deserializing the pointer, find its corresponding object by using the appropriate map.
+1. Deserializing primitives, STL containers, and glm primitives should work as expected.
