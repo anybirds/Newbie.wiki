@@ -34,7 +34,7 @@ Then, the serialization works as follows.
 
 Deserialization works accordingly.
 1. When the user opens up the Project, the Project JSON file should be deserialized.
-1. Instantiate and deserialize all Scenes, Resource blueprints.
+1. Instantiate and deserialize all Scenes and Resource blueprints.
 1. While deserializing the Resource blueprint, the mapping from its serial number to the JSON object should be stored.
 1. When the user opens up the Scene, the Scene JSON file should be deserialized.
 1. Instantiate and deserialize all Groups, GameObjects, Components, and Resources.
