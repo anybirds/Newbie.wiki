@@ -21,11 +21,10 @@ Though there are many languages other than C++ or C# that are capable of making 
 * C# sacrifices the speed to get its VM. It could have been far easier if the whole project had started this way. 
 * SharpGL is there, a C# version of OpenGL wrapper. 
 
-## Build System
-### Separate Engine from User
-### Separate Editor from Game 
+## Modules
+The two necessary executables are App and Editor. All core functionalities that both App and Editor share should be separated out as the Engine. In order to make Newbie to work with any set of user codes, the App and Editor should dynamically load the User module that is independent to the Engine.
 
-## Class Hierarchy 
+## Classes
 ### Entity
 ### Resource
 ### Component
