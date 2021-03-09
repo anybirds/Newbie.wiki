@@ -1,5 +1,5 @@
 ### Workflow
-* [Git feature branch workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/feature-branch-workflow) is used. 
+* Git develop and master branch workflow is used. 
 ### Code
 * Pascal case names for C++ classes and camel case names for their members.
 ### Test
