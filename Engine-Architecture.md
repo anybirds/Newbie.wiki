@@ -23,12 +23,3 @@ Though there are many languages other than C++ or C# that are capable of making 
 
 ## Modules
 The two necessary executables are App and Editor. All core functionalities that both App and Editor share should be separated out as the Engine. In order to make Newbie to work with any set of user codes, the App and Editor should dynamically load the User module that is independent to the Engine.
-
-## Classes
-### Entity
-### Resource
-### Component
-### GameObject
-### Group
-### Scene
-### Project
