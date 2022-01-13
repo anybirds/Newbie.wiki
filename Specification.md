@@ -1,7 +1,3 @@
-### Blueprint
-* 2021.02.21 ~ 2021.08.30 Lo-Fi
-* 2021.09.01 ~ 2021.10.30 Hi-Fi
-
 ### Specification
 * Lo-Fi
   * Base Setup
